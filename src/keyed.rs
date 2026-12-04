@@ -77,3 +77,15 @@ impl KeyedLimiter {
             .unwrap_or_default()
     }
 }
+
+impl KeyedLimiter {
+    /// Сбрасывает корзину ключа в исходное (полное) состояние.
+    pub fn reset(&mut self, key: &str) {
+        self.buckets.remove(key);
+    }
+
+    /// Есть ли корзина у ключа.
+    pub fn has(&self, key: &str) -> bool {
+        self.buckets.contains_key(key)
+    }
+}

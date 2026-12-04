@@ -1,6 +1,6 @@
 [package]
 name = "ratelimit-guru"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Rate limiting for Rust - token bucket, sliding window and GCRA algorithms, per-key shared limiter, blocking wait semantics and manual-clock modes for deterministic tests. Zero dependencies."
 license = "MIT OR Apache-2.0"

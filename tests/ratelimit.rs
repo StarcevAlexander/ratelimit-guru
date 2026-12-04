@@ -90,3 +90,15 @@ fn keyed_limiter_isolates_keys() {
     limiter.advance(1000);
     assert_eq!(limiter.tokens_of("a"), 1.0);
 }
+
+#[test]
+fn keyed_reset_and_has() {
+    let mut limiter = KeyedLimiter::token_bucket(1, 1.0);
+    assert!(!limiter.has("api"));
+    assert_eq!(limiter.check("api"), RateResult::Ok);
+    assert!(limiter.has("api"));
+    assert!(matches!(limiter.check("api"), RateResult::Throttled(_)));
+    limiter.reset("api");
+    assert!(!limiter.has("api"));
+    assert_eq!(limiter.check("api"), RateResult::Ok);
+}
