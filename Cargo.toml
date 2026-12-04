@@ -1,0 +1,13 @@
+[package]
+name = "ratelimit-guru"
+version = "0.1.0"
+edition = "2024"
+description = "Rate limiting for Rust - token bucket, sliding window and GCRA algorithms, per-key shared limiter, blocking wait semantics and manual-clock modes for deterministic tests. Zero dependencies."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/StarcevAlexander/ratelimit-guru"
+homepage = "https://github.com/StarcevAlexander/ratelimit-guru"
+readme = "README.md"
+keywords = ["rate-limit", "token-bucket", "gcra", "throttle", "sliding-window"]
+categories = ["concurrency"]
+
+[dependencies]
